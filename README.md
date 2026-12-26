@@ -1,4 +1,5 @@
-# Uptime Checker Script
+
+Uptime Checker Script
 
 A simple Python script that reads a list of websites from `sites.txt` and checks their uptime and response time.
 
@@ -13,5 +14,20 @@ This script monitors website availability from the command line. It reads URLs f
 ## Setup & Run
 
 1. Install dependencies:
-```bash
 pip install -r requirements.txt
+
+text
+
+2. Run the script:
+python check.py
+
+text
+
+3. Check exit code:
+echo $?
+
+text
+
+## Output Screenshot
+
+![Uptime Checker Output](screenshot.png)
