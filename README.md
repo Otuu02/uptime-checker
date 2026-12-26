@@ -17,4 +17,3 @@ This script is designed to monitor website availability from the command line. I
 ```bash
 pip install -r requirements.txt
 ## Output Screenshot
-![Screenshot](screenshot.png)
