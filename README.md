@@ -15,3 +15,6 @@ This script monitors website availability from the command line. It reads URLs f
 1. Install dependencies:
 ```bash
 pip install -r requirements.txt
+## Output Screenshot
+
+![Uptime Checker Output](screenshot.png)
