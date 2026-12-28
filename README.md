@@ -37,4 +37,8 @@ This project was built during the remote [DevOps internship](https://www.skill-m
 
 [![SkillMe DevOps internship](https://img.shields.io/static/v1?label=SkillMe&message=DevOps%20internship&color=4f46e5)](https://www.skill-me-intern.in/portfolio.html?student_id=3944)
 
+<<<<<<< Updated upstream
 Verified Proof of Work: https://www.skill-me-intern.in/portfolio.html?student_id=3944
+=======
+Verified Proof of Work: https://www.skill-me-intern.in/portfolio.html?student_id=3944
+>>>>>>> Stashed changes
