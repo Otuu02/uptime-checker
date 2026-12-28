@@ -1,44 +1,63 @@
+# Uptime Checker Script
 
-Uptime Checker Script
-
-A simple Python script that reads a list of websites from `sites.txt` and checks their uptime and response time.
+A Python-based website uptime monitor containerised with Docker, saving check history to a JSON file.
 
 ## Explanation
 
-This script monitors website availability from the command line. It reads URLs from `sites.txt`, sends an HTTP GET request with a 5-second timeout, and measures response time in milliseconds.
+- Reads URLs from `sites.txt`
+- Sends HTTP GET requests with a configurable timeout (`TIMEOUT` env var, default `5`)
+- Marks sites UP if status < 400, DOWN if >= 400 or on connection/timeout errors
+- Appends each check to `results/history.json` via a Docker volume
+- Handles missing or corrupted history files gracefully
+- Exits `0` if all UP, `1` if any DOWN
 
-- Status code below 400 = **UP**
-- Status code 400+, timeout, or connection error = **DOWN** (handled safely with `try/except`)
-- Exits with code `0` if all sites are UP, or `1` if any site is DOWN.
-
-## Setup & Run
+## Setup & Run (Local)
 
 1. Install dependencies:
 pip install -r requirements.txt
 
 text
 
-2. Run the script:
+2. Run:
 python check.py
 
 text
 
-3. Check exit code:
-echo $?
+## Docker Usage (Week 2)
+
+1. Build the image:
+docker build -t uptimewatch .
 
 text
 
-## Output Screenshot
+2. Run with volume:
+docker run --rm -v ./results:/app/results uptimewatch
 
-![Uptime Checker Output](screenshot.png)
-## Internship
+text
 
-This project was built during the remote [DevOps internship](https://www.skill-me-intern.in/internships/devops?utm_source=github&utm_medium=readme&utm_campaign=project_readme) at [SkillMe](https://www.skill-me-intern.in/?utm_source=github&utm_medium=readme). Each weekly milestone was reviewed and approved by the SkillMe team.
+*(Windows Git Bash: `MSYS_NO_PATHCONV=1 docker run --rm -v "C:/Users/LENOVO/OneDrive/Desktop/uptime-checker/results:/app/results" uptimewatch`)*
 
-[![SkillMe DevOps internship](https://img.shields.io/static/v1?label=SkillMe&message=DevOps%20internship&color=4f46e5)](https://www.skill-me-intern.in/portfolio.html?student_id=3944)
+3. Change timeout without rebuilding:
+docker run --rm -e TIMEOUT=2 -v ./results:/app/results uptimewatch
 
-<<<<<<< Updated upstream
+text
+
+## Example History (`results/history.json`)
+
+```json
+[
+  {
+    "timestamp": "2026-12-28T20:40:08.371940+00:00",
+    "site": "https://google.com",
+    "status": "UP",
+    "code": 200,
+    "response_time_ms": 3208
+  }
+]
+Output Screenshot
+https://screenshot.png/
+
+Internship
+This project was built during the remote DevOps internship at SkillMe. Each weekly milestone was reviewed and approved by the SkillMe team.
+
 Verified Proof of Work: https://www.skill-me-intern.in/portfolio.html?student_id=3944
-=======
-Verified Proof of Work: https://www.skill-me-intern.in/portfolio.html?student_id=3944
->>>>>>> Stashed changes
