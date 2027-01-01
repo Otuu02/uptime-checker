@@ -2,7 +2,8 @@ import json
 import os
 import sys
 import time
-from datetime import datetime, timezone
+from datetime import UTC, datetime
+
 import requests
 
 DEFAULT_TIMEOUT = float(os.environ.get("TIMEOUT", "5"))
@@ -70,7 +71,7 @@ def run_checks(sites_file=DEFAULT_SITES_FILE, results_file=DEFAULT_RESULTS_FILE,
         return 2
 
     history = load_history(results_file)
-    run_time = datetime.now(timezone.utc).isoformat()
+    run_time = datetime.now(UTC).isoformat()
     any_down = False
 
     print(f"{'SITE':<45} {'STATUS':<8} {'CODE':<6} {'TIME (ms)'}")
@@ -83,7 +84,7 @@ def run_checks(sites_file=DEFAULT_SITES_FILE, results_file=DEFAULT_RESULTS_FILE,
 
         print(
             f"{result['site']:<45} {result['status']:<8} "
-            f"{str(result['code']):<6} {result['response_time_ms']}"
+            f"{result['code']!s:<6} {result['response_time_ms']}"
         )
 
         result["timestamp"] = run_time
