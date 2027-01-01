@@ -5,11 +5,47 @@ import time
 from datetime import datetime, timezone
 import requests
 
-TIMEOUT = float(os.environ.get("TIMEOUT", "5"))
-SITES_FILE = os.environ.get("SITES_FILE", "sites.txt")
-RESULTS_FILE = os.environ.get("RESULTS_FILE", "results/history.json")
+DEFAULT_TIMEOUT = float(os.environ.get("TIMEOUT", "5"))
+DEFAULT_SITES_FILE = os.environ.get("SITES_FILE", "sites.txt")
+DEFAULT_RESULTS_FILE = os.environ.get("RESULTS_FILE", "results/history.json")
 
-def load_history(path):
+
+def check_site(url, timeout=DEFAULT_TIMEOUT):
+    start = time.time()
+    try:
+        response = requests.get(url, timeout=timeout)
+        elapsed_ms = int((time.time() - start) * 1000)
+        if response.status_code >= 400:
+            return {
+                "site": url,
+                "status": "DOWN",
+                "code": response.status_code,
+                "response_time_ms": elapsed_ms,
+            }
+        return {
+            "site": url,
+            "status": "UP",
+            "code": response.status_code,
+            "response_time_ms": elapsed_ms,
+        }
+    except requests.exceptions.RequestException:
+        elapsed_ms = int((time.time() - start) * 1000)
+        return {
+            "site": url,
+            "status": "DOWN",
+            "code": "ERR",
+            "response_time_ms": elapsed_ms,
+        }
+
+
+def load_sites(path=DEFAULT_SITES_FILE):
+    if not os.path.exists(path):
+        return []
+    with open(path, "r", encoding="utf-8") as f:
+        return [line.strip() for line in f if line.strip()]
+
+
+def load_history(path=DEFAULT_RESULTS_FILE):
     if not os.path.exists(path):
         return []
     try:
@@ -20,20 +56,20 @@ def load_history(path):
         print("Warning: results file missing or corrupted. Starting fresh history.")
         return []
 
-def save_history(path, history):
+
+def save_history(history, path=DEFAULT_RESULTS_FILE):
     os.makedirs(os.path.dirname(path), exist_ok=True)
     with open(path, "w", encoding="utf-8") as f:
         json.dump(history, f, indent=2)
 
-def check_sites():
-    if not os.path.exists(SITES_FILE):
-        print(f"Error: {SITES_FILE} not found.")
-        sys.exit(2)
 
-    with open(SITES_FILE, "r", encoding="utf-8") as f:
-        sites = [line.strip() for line in f if line.strip()]
+def run_checks(sites_file=DEFAULT_SITES_FILE, results_file=DEFAULT_RESULTS_FILE, timeout=DEFAULT_TIMEOUT):
+    sites = load_sites(sites_file)
+    if not sites:
+        print(f"Error: no sites found in {sites_file}.")
+        return 2
 
-    history = load_history(RESULTS_FILE)
+    history = load_history(results_file)
     run_time = datetime.now(timezone.utc).isoformat()
     any_down = False
 
@@ -41,32 +77,21 @@ def check_sites():
     print("-" * 75)
 
     for site in sites:
-        start = time.time()
-        try:
-            response = requests.get(site, timeout=TIMEOUT)
-            elapsed_ms = int((time.time() - start) * 1000)
-            status = "UP" if response.status_code < 400 else "DOWN"
-            code = response.status_code
-            if status == "DOWN":
-                any_down = True
-        except requests.exceptions.RequestException:
-            elapsed_ms = int((time.time() - start) * 1000)
-            status = "DOWN"
-            code = "ERR"
+        result = check_site(site, timeout=timeout)
+        if result["status"] == "DOWN":
             any_down = True
 
-        print(f"{site:<45} {status:<8} {str(code):<6} {elapsed_ms}")
+        print(
+            f"{result['site']:<45} {result['status']:<8} "
+            f"{str(result['code']):<6} {result['response_time_ms']}"
+        )
 
-        history.append({
-            "timestamp": run_time,
-            "site": site,
-            "status": status,
-            "code": code,
-            "response_time_ms": elapsed_ms
-        })
+        result["timestamp"] = run_time
+        history.append(result)
 
-    save_history(RESULTS_FILE, history)
-    sys.exit(1 if any_down else 0)
+    save_history(history, results_file)
+    return 1 if any_down else 0
+
 
 if __name__ == "__main__":
-    check_sites()
+    sys.exit(run_checks())
