@@ -1,3 +1,5 @@
+![Tests](https://github.com/Otuu02/uptime-checker/actions/workflows/test.yml/badge.svg)
+
 # Uptime Checker Script
 
 A Python-based website uptime monitor containerised with Docker, saving check history to a JSON file.
@@ -42,9 +44,17 @@ docker run --rm -e TIMEOUT=2 -v ./results:/app/results uptimewatch
 
 text
 
-## Example History (`results/history.json`)
+## Tests & Scheduled Monitoring (Week 3)
 
-```json
+- **Test workflow**: Runs `ruff` linting and `pytest` on every push and pull request.
+- **Monitor workflow**: Runs every 30 minutes (`*/30 * * * *`) and on manual `workflow_dispatch`, saving results to `results/history.json` even if a site is down.
+
+Run tests locally:
+```bash
+pytest -q
+ruff check check.py tests/test_check.py
+Example History (results/history.json)
+json
 [
   {
     "timestamp": "2026-12-28T20:40:08.371940+00:00",
