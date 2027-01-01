@@ -23,4 +23,4 @@ jobs:
         run: ruff check check.py tests/test_check.py
 
       - name: Run tests
-        run: pytest -q
+        run: python -m pytest -q
