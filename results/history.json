@@ -82,5 +82,47 @@
     "code": "ERR",
     "response_time_ms": 55,
     "timestamp": "2027-01-02T00:52:44.965193+00:00"
+  },
+  {
+    "site": "https://google.com",
+    "status": "UP",
+    "code": 200,
+    "response_time_ms": 123,
+    "timestamp": "2027-01-02T07:29:43.079228+00:00"
+  },
+  {
+    "site": "https://github.com",
+    "status": "UP",
+    "code": 200,
+    "response_time_ms": 102,
+    "timestamp": "2027-01-02T07:29:43.079228+00:00"
+  },
+  {
+    "site": "https://openai.com",
+    "status": "UP",
+    "code": 200,
+    "response_time_ms": 78,
+    "timestamp": "2027-01-02T07:29:43.079228+00:00"
+  },
+  {
+    "site": "https://python.org",
+    "status": "UP",
+    "code": 200,
+    "response_time_ms": 95,
+    "timestamp": "2027-01-02T07:29:43.079228+00:00"
+  },
+  {
+    "site": "https://linkedin.com",
+    "status": "UP",
+    "code": 200,
+    "response_time_ms": 109,
+    "timestamp": "2027-01-02T07:29:43.079228+00:00"
+  },
+  {
+    "site": "https://this-is-a-fake-website-12345.com",
+    "status": "DOWN",
+    "code": "ERR",
+    "response_time_ms": 48,
+    "timestamp": "2027-01-02T07:29:43.079228+00:00"
   }
 ]
